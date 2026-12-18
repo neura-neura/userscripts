@@ -78,7 +78,7 @@
     const SUBTITLE_RESOURCE_PATTERN = /subtitle|caption|timedtext|texttrack|text-track|webvtt|\.vtt|\.ttml|\.srt|\.ass|\.ssa/i;
     const MANIFEST_CONTENT_TYPE_PATTERN = /application\/(?:dash\+xml|x-mpegurl|vnd\.apple\.mpegurl)|mpegurl/i;
     const SUBTITLE_CONTENT_TYPE_PATTERN = /text\/vtt|application\/(?:ttml|x-subrip)|text\/(?:srt|subrip)/i;
-    const PLAYBACK_V3_PATTERN = /\/playback\/v3\/[^/]+\/web\/[^/]+\/play(?:[?#]|$)/i;
+    const PLAYBACK_V3_PATTERN = /\/playback\/v\d+\/[^/]+\/web\/[^/]+\/play(?:[?#]|$)/i;
     const SETTINGS_STORAGE_KEY = 'crsr-generated-subtitle-settings-v2';
     const FONT_STYLESHEET_LINK_ID = 'crsr-subtitle-font-stylesheet';
     const DEFAULT_FONT_STYLESHEET_URL = 'https://cdn.jsdelivr.net/npm/gotham-pro-font@1.0.0/fonts.min.css';
@@ -3830,7 +3830,7 @@
     }
 
     function getHardsubLocaleFromUrl(url) {
-        const match = String(url).match(/\/static\/[^/]+\/\d+\/([^/?#]+)\/(?:dash|hls)\//i);
+        const match = String(url).match(/\/static\/[^/]+\/[^/]+\/([^/?#]+)\/(?:cenc\/)?(?:dash|hls)\//i);
         if (!match) {
             return null;
         }
